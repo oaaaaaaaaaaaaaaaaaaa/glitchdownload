@@ -33,15 +33,11 @@
     .user-box { display: none; align-items: center; gap: 10px; color: #111111; font-size: 13px; font-weight: bold; }
     .user-box img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #444; }
     .btn-logout { background: #cc0000; color: #fff; border: none; padding: 6px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
-
-    /* OKIENKO LOGOWANIA I REJESTRACJI (MODAL) */
     .modal-bg {
       display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(0,0,0,0.75); align-items: center; justify-content: center; z-index: 999;
     }
-    .modal-box {
-      background: #222222; border: 2px solid #555555; width: 380px; padding: 26px; color: #ffffff;
-    }
+    .modal-box { background: #222222; border: 2px solid #555555; width: 380px; padding: 26px; color: #ffffff; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
     .modal-header h3 { color: #ffcc00; font-size: 20px; }
     .modal-close { background: none; border: none; color: #ffffff; font-size: 22px; cursor: pointer; }
@@ -65,8 +61,6 @@
     }
     .btn-google-full:hover { background: #eeeeee; }
     .modal-divider { text-align: center; color: #888888; font-size: 12px; margin: 12px 0; }
-
-    /* RESZTA STRONY */
     .hero-banner {
       width: 100%; min-height: 420px;
       background:
@@ -75,7 +69,7 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 40px 20px; border-bottom: 4px solid #222222;
     }
-    .hero-banner h1 { font-size: 56px; font-weight: normal; color: #ffffff; text-shadow: 0 3px 12px #000000; margin-bottom: 10px; }
+    .hero-banner h1 { font-size: 52px; font-weight: normal; color: #ffffff; text-shadow: 0 3px 12px #000000; margin-bottom: 10px; }
     .hero-banner .sub-from { font-size: 22px; font-style: italic; color: #e5e5e5; margin-bottom: 12px; }
     .hero-box-brand { background-color: #000000; border: 3px solid #ffffff; padding: 8px 26px; font-size: 32px; font-weight: 900; letter-spacing: 3px; }
     .bottom-bar { max-width: 1100px; margin: 0 auto; padding: 36px 20px; }
@@ -121,7 +115,6 @@
     </div>
   </header>
 
-  <!-- OKIENKO REJESTRACJI I LOGOWANIA -->
   <div id="authModal" class="modal-bg">
     <div class="modal-box">
       <div class="modal-header">
@@ -142,7 +135,7 @@
   </div>
 
   <section class="hero-banner">
-    <h1>1000 OpenFX Effects</h1>
+    <h1>1000 Video FX + 300 Audio VST</h1>
     <div class="sub-from">from</div>
     <div class="hero-box-brand">GLITCH FX</div>
   </section>
@@ -154,17 +147,17 @@
     </div>
 
     <div id="download-section">
-      <h3>Download — Glitch OFX Pack (Windows 7 / 10 / 11 64-bit)</h3>
+      <h3>Download — Glitch Video &amp; Audio Pack (Windows 7 / 10 / 11 64-bit)</h3>
       <p id="accountStatusText">
-        Kompletny pakiet 1000 wtyczek wideo dla Vegas Pro 12–21+ oraz DaVinci Resolve. Przed uruchomieniem pliku <strong>setup.exe</strong> zamknij program montażowy.
+        Kompletny pakiet <strong>1000 wtyczek wideo OpenFX + 300 wtyczek dźwiękowych VST</strong> dla Vegas Pro 12–21+, DaVinci Resolve, FL Studio i Reaper. Przed uruchomieniem pliku <strong>setup.exe</strong> zamknij program montażowy.
       </p>
       <a href="glitchpack.zip" download="glitchpack.zip" class="dl-action-btn">DOWNLOAD (.ZIP)</a>
-      <div class="pass-tag">Hasło do archiwum: <span>69</span> &nbsp;(1.43 MB)</div>
+      <div class="pass-tag">Hasło do archiwum: <span>69</span></div>
     </div>
 
     <table class="cat-table" id="categories">
       <thead>
-        <tr><th>Kategoria w Vegas Pro</th><th>Liczba efektów</th><th>Opis działania</th></tr>
+        <tr><th>Kategoria w programie</th><th>Liczba efektów</th><th>Opis działania</th></tr>
       </thead>
       <tbody>
         <tr><td><strong>Glitch Warp</strong></td><td>200 FX</td><td>Wykrzywienia geometryczne, fale, wiry, rybie oczy, skręcanie i zniekształcenia siatki.</td></tr>
@@ -173,10 +166,10 @@
         <tr><td><strong>Glitch Pixel</strong></td><td>150 FX</td><td>Mozaika, bitcrush głębi kolorów, rozrywanie bloków i zniekształcenia matrycowe.</td></tr>
         <tr><td><strong>Glitch Optics</strong></td><td>150 FX</td><td>Kalejdoskopy, pryzmaty optyczne, soczewki, tunele i odbicia lustrzane.</td></tr>
         <tr><td><strong>Glitch Chaos</strong></td><td>150 FX</td><td>Mutacje łączące wykrzywienia, przesunięcia kanałów RGB i losowe ziarno.</td></tr>
+        <tr><td><strong>Glitch Audio (VST)</strong></td><td>300 FX</td><td>Bitcrushery, przestery, ring-modulatory, stutter, delaye taśmowe i filtry rezonansowe na ścieżkę audio.</td></tr>
       </tbody>
     </table>
   </main>
-
   <script>
     function openModal() { document.getElementById("authModal").style.display = "flex"; }
     function closeModal() { document.getElementById("authModal").style.display = "none"; }
@@ -247,11 +240,11 @@
             userBox.style.display = "flex";
             document.getElementById("userAvatar").src = user.photoURL || "ikona.ico";
             document.getElementById("userName").textContent = user.displayName ? (user.displayName + " (" + user.email + ")") : user.email;
-            statusText.innerHTML = "Zalogowano jako <strong>" + user.email + "</strong>. Możesz pobrać pakiet 1000 wtyczek poniżej:";
+            statusText.innerHTML = "Zalogowano jako <strong>" + user.email + "</strong>. Możesz pobrać pakiet 1000 wtyczek wideo + 300 audio poniżej:";
           } else {
             openBtn.style.display = "inline-block";
             userBox.style.display = "none";
-            statusText.innerHTML = "Kompletny pakiet 1000 wtyczek wideo dla Vegas Pro 12–21+ oraz DaVinci Resolve. Przed uruchomieniem pliku <strong>setup.exe</strong> zamknij program montażowy.";
+            statusText.innerHTML = "Kompletny pakiet <strong>1000 wtyczek wideo OpenFX + 300 wtyczek dźwiękowych VST</strong> dla Vegas Pro 12–21+, DaVinci Resolve, FL Studio i Reaper. Przed uruchomieniem pliku <strong>setup.exe</strong> zamknij program montażowy.";
           }
         });
       };
