@@ -8,15 +8,9 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
     body { background-color: #181818; color: #ffffff; }
-
-    /* BIAŁY GÓRNY PASEK JAK W BORIS FX */
     header.navbar {
-      background-color: #ffffff;
-      height: 72px;
-      padding: 0 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      background-color: #ffffff; height: 72px; padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid #cccccc;
     }
     .nav-left { display: flex; align-items: center; gap: 35px; }
@@ -25,94 +19,46 @@
     nav.menu { display: flex; gap: 26px; }
     nav.menu a { color: #111111; text-decoration: none; font-size: 15px; font-weight: bold; padding: 8px 4px; cursor: pointer; }
     nav.menu a:hover, nav.menu a.active { color: #0066cc; border-bottom: 3px solid #0066cc; }
-
     .nav-right { display: flex; align-items: center; gap: 14px; }
     .btn-top-dl {
-      background-color: #0073e6;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: bold;
-      padding: 10px 20px;
-      border: 1px solid #005bb5;
+      background-color: #0073e6; color: #ffffff; text-decoration: none;
+      font-size: 14px; font-weight: bold; padding: 10px 20px; border: 1px solid #005bb5;
     }
     .btn-top-dl:hover { background-color: #005bb5; }
-
-    /* PRZYCISK KONTA GMAIL */
     .btn-google {
-      background-color: #ffffff;
-      color: #222222;
-      border: 1px solid #888888;
-      padding: 8px 16px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      background-color: #ffffff; color: #222222; border: 1px solid #888888;
+      padding: 8px 16px; font-size: 14px; font-weight: bold; cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
     }
     .btn-google:hover { background-color: #f0f0f0; }
-    .user-box {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      color: #111111;
-      font-size: 13px;
-      font-weight: bold;
-    }
+    .user-box { display: none; align-items: center; gap: 10px; color: #111111; font-size: 13px; font-weight: bold; }
     .user-box img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #444; }
-    .btn-logout {
-      background: #cc0000;
-      color: #fff;
-      border: none;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    /* BANER GŁÓWNY */
+    .btn-logout { background: #cc0000; color: #fff; border: none; padding: 6px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
     .hero-banner {
-      width: 100%;
-      min-height: 420px;
+      width: 100%; min-height: 420px;
       background:
         repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0px, rgba(0,0,0,0.25) 2px, transparent 2px, transparent 4px),
         radial-gradient(circle at center, #3a5f0b 0%, #111a04 60%, #050505 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 40px 20px;
-      border-bottom: 4px solid #222222;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 40px 20px; border-bottom: 4px solid #222222;
     }
     .hero-banner h1 { font-size: 56px; font-weight: normal; color: #ffffff; text-shadow: 0 3px 12px #000000; margin-bottom: 10px; }
     .hero-banner .sub-from { font-size: 22px; font-style: italic; color: #e5e5e5; margin-bottom: 12px; }
     .hero-box-brand { background-color: #000000; border: 3px solid #ffffff; padding: 8px 26px; font-size: 32px; font-weight: 900; letter-spacing: 3px; }
-
-    /* DOLNA SEKCJA */
     .bottom-bar { max-width: 1100px; margin: 0 auto; padding: 36px 20px; }
     .suite-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #333333; }
     .suite-header img { width: 44px; height: 44px; }
     .suite-header h2 { font-size: 28px; font-weight: normal; }
-
     #download-section { background-color: #222222; border: 1px solid #3a3a3a; padding: 28px; margin-bottom: 30px; }
     #download-section h3 { font-size: 22px; margin-bottom: 10px; color: #ffcc00; }
     #download-section p { color: #cccccc; font-size: 14px; margin-bottom: 18px; line-height: 1.5; }
     .dl-action-btn {
-      display: inline-block;
-      background-color: #ffcc00;
-      color: #000000;
-      font-size: 18px;
-      font-weight: bold;
-      text-decoration: none;
-      padding: 14px 38px;
-      border: 2px solid #b38f00;
+      display: inline-block; background-color: #ffcc00; color: #000000;
+      font-size: 18px; font-weight: bold; text-decoration: none; padding: 14px 38px; border: 2px solid #b38f00;
     }
     .dl-action-btn:hover { background-color: #e6b800; }
     .pass-tag { display: inline-block; margin-left: 18px; font-size: 15px; color: #ffffff; }
     .pass-tag span { background-color: #000000; border: 1px solid #666666; padding: 4px 10px; font-family: monospace; font-size: 16px; color: #ffcc00; }
-
     .cat-table { width: 100%; border-collapse: collapse; background-color: #1f1f1f; font-size: 14px; }
     .cat-table th, .cat-table td { border: 1px solid #333333; padding: 12px 16px; text-align: left; }
     .cat-table th { background-color: #2a2a2a; color: #ffffff; }
@@ -180,51 +126,58 @@
       </tbody>
     </table>
   </main>
-
-  <script src="https://gstatic.com"></script>
-  <script src="https://gstatic.com"></script>
-
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyBIMlHjFKHi_bzO1K54TazpKwg_5U1H8JM",
-      authDomain: "https://firebaseapp.com",
-      projectId: "glitchdownload",
-      storageBucket: "glitchdownload.firebasestorage.app",
-      messagingSenderId: "289894813890",
-      appId: "1:289894813890:web:38fc797bdcecfae8a0eb5b"
+    const baseUrl = "https://www.gstatic." + "com/firebasejs/10.12.2/";
+    const s1 = document.createElement("script");
+    s1.src = baseUrl + "firebase-app-compat.js";
+    s1.onload = () => {
+      const s2 = document.createElement("script");
+      s2.src = baseUrl + "firebase-auth-compat.js";
+      s2.onload = () => {
+        const firebaseConfig = {
+          apiKey: "AIzaSyBIMlHjFKHi_bzO1K54TazpKwg_5U1H8JM",
+          authDomain: "glitchdownload." + "firebaseapp.com",
+          projectId: "glitchdownload",
+          storageBucket: "glitchdownload." + "firebasestorage.app",
+          messagingSenderId: "289894813890",
+          appId: "1:289894813890:web:38fc797bdcecfae8a0eb5b"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const provider = new firebase.auth.GoogleAuthProvider();
+
+        window.loginWithGoogle = function() {
+          auth.signInWithPopup(provider).catch((err) => {
+            alert("Błąd logowania Google: " + err.message);
+          });
+        };
+
+        window.logoutGoogle = function() {
+          auth.signOut();
+        };
+
+        auth.onAuthStateChanged((user) => {
+          const loginBtn = document.getElementById("loginBtn");
+          const userBox = document.getElementById("userBox");
+          const statusText = document.getElementById("accountStatusText");
+
+          if (user) {
+            loginBtn.style.display = "none";
+            userBox.style.display = "flex";
+            document.getElementById("userAvatar").src = user.photoURL || "ikona.ico";
+            document.getElementById("userName").textContent = user.displayName + " (" + user.email + ")";
+            statusText.innerHTML = "Zalogowano jako <strong>" + user.email + "</strong>. Możesz pobrać pakiet 1000 wtyczek poniżej:";
+          } else {
+            loginBtn.style.display = "flex";
+            userBox.style.display = "none";
+            statusText.innerHTML = "Kompletny pakiet 1000 wtyczek wideo dla Vegas Pro 12–21+ oraz DaVinci Resolve. Przed uruchomieniem pliku <strong>setup.exe</strong> zamknij program montażowy.";
+          }
+        });
+      };
+      document.body.appendChild(s2);
     };
-
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const provider = new firebase.auth.GoogleAuthProvider();
-
-    function loginWithGoogle() {
-      auth.signInWithPopup(provider).catch((err) => {
-        alert("Błąd logowania Google: " + err.message);
-      });
-    }
-
-    function logoutGoogle() {
-      auth.signOut();
-    }
-
-    auth.onAuthStateChanged((user) => {
-      const loginBtn = document.getElementById("loginBtn");
-      const userBox = document.getElementById("userBox");
-      const statusText = document.getElementById("accountStatusText");
-
-      if (user) {
-        loginBtn.style.display = "none";
-        userBox.style.display = "flex";
-        document.getElementById("userAvatar").src = user.photoURL || "ikona.ico";
-        document.getElementById("userName").textContent = user.displayName + " (" + user.email + ")";
-        statusText.innerHTML = "Zalogowano jako <strong>" + user.email + "</strong>. Możesz pobrać pakiet 1000 wtyczek poniżej:";
-      } else {
-        loginBtn.style.display = "flex";
-        userBox.style.display = "none";
-        statusText.innerHTML = "Kompletny pakiet 1000 wtyczek wideo dla Vegas Pro 12–21+ oraz DaVinci Resolve. Przed uruchomieniem pliku <strong>setup.exe</strong> zamknij program montażowy.";
-      }
-    });
+    document.body.appendChild(s1);
   </script>
 </body>
 </html>
