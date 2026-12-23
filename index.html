@@ -76,17 +76,20 @@
     .suite-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #333333; }
     .suite-header img { width: 44px; height: 44px; }
     .suite-header h2 { font-size: 28px; font-weight: normal; }
-    #download-section { background-color: #222222; border: 1px solid #3a3a3a; padding: 28px; margin-bottom: 30px; }
-    #download-section h3 { font-size: 22px; margin-bottom: 10px; color: #ffcc00; }
-    #download-section p { color: #cccccc; font-size: 14px; margin-bottom: 18px; line-height: 1.5; }
+    .dl-card { background-color: #222222; border: 1px solid #3a3a3a; padding: 26px; margin-bottom: 22px; }
+    .dl-card h3 { font-size: 22px; margin-bottom: 10px; color: #ffcc00; }
+    .dl-card.trans h3 { color: #38bdf8; }
+    .dl-card p { color: #cccccc; font-size: 14px; margin-bottom: 18px; line-height: 1.5; }
     .dl-action-btn {
       display: inline-block; background-color: #ffcc00; color: #000000;
-      font-size: 18px; font-weight: bold; text-decoration: none; padding: 14px 38px; border: 2px solid #b38f00;
+      font-size: 17px; font-weight: bold; text-decoration: none; padding: 13px 34px; border: 2px solid #b38f00;
     }
     .dl-action-btn:hover { background-color: #e6b800; }
+    .dl-action-btn.blue { background-color: #38bdf8; border-color: #0284c7; }
+    .dl-action-btn.blue:hover { background-color: #0ea5e9; }
     .pass-tag { display: inline-block; margin-left: 18px; font-size: 15px; color: #ffffff; }
     .pass-tag span { background-color: #000000; border: 1px solid #666666; padding: 4px 10px; font-family: monospace; font-size: 16px; color: #ffcc00; }
-    .cat-table { width: 100%; border-collapse: collapse; background-color: #1f1f1f; font-size: 14px; }
+    .cat-table { width: 100%; border-collapse: collapse; background-color: #1f1f1f; font-size: 14px; margin-top: 10px; }
     .cat-table th, .cat-table td { border: 1px solid #333333; padding: 12px 16px; text-align: left; }
     .cat-table th { background-color: #2a2a2a; color: #ffffff; }
     .cat-table td { color: #cccccc; }
@@ -135,38 +138,54 @@
   </div>
 
   <section class="hero-banner">
-    <h1>Glitch Video FX</h1>
+    <h1>Glitch Video FX &amp; Transitions</h1>
     <div class="sub-from">from</div>
     <div class="hero-box-brand">GLITCH FX</div>
   </section>
 
-  <main class="bottom-bar">
+  <main class="bottom-bar" id="download-section">
     <div class="suite-header">
       <img src="ikona.ico" alt="Icon" />
       <h2><strong>GLITCH FX</strong> SUITE</h2>
     </div>
 
-    <div id="download-section">
-      <h3>Download — Glitch Video FX (Windows 7 / 10 / 11 64-bit)</h3>
-      <p id="accountStatusText">
-        Kompletny pakiet <strong>1000 wtyczek wideo OpenFX + 300 wtyczek dźwiękowych VST</strong> dla Vegas Pro 12–21+, DaVinci Resolve, FL Studio i Reaper. Przed uruchomieniem pliku <strong>setup.exe</strong> zamknij program montażowy.
+    <div id="accountBanner" style="color:#cccccc; font-size:14px; margin-bottom:16px;">
+      Przed uruchomieniem instalatorów <strong>setup.exe</strong> zamknij program montażowy (Windows 7 / 10 / 11 64-bit).
+    </div>
+
+    <!-- PAKIET 1: GLITCH VIDEO FX -->
+    <div class="dl-card">
+      <h3>1. Glitch Video FX (1000 Video FX + 300 Audio VST)</h3>
+      <p>
+        Główny pakiet efektów wideo OpenFX (6 kategorii) oraz 300 wtyczek dźwiękowych VST dla Vegas Pro 12–21+, DaVinci Resolve, FL Studio i Reaper.
       </p>
-      <a href="glitchpack.zip" download="glitchpack.zip" class="dl-action-btn">DOWNLOAD (.ZIP)</a>
+      <a href="glitchpack.zip" download="glitchpack.zip" class="dl-action-btn">DOWNLOAD GLITCH VIDEO FX (.ZIP)</a>
+      <div class="pass-tag">Hasło do archiwum: <span>69</span></div>
+    </div>
+
+    <!-- PAKIET 2: GLITCH TRANSITIONS -->
+    <div class="dl-card trans">
+      <h3>2. Glitch Transitions (300 OFX Video Transitions)</h3>
+      <p>
+        Zestaw 300 natywnych przejść wideo (FlashCut, TearWipe, ZoomRGB, VHSRoll, PixelBurst, SwirlCut i inne) do przeciągania bezpośrednio między klipy na osi czasu.
+      </p>
+      <a href="glitchtransitions.zip" download="glitchtransitions.zip" class="dl-action-btn blue">DOWNLOAD GLITCH TRANSITIONS (.ZIP)</a>
       <div class="pass-tag">Hasło do archiwum: <span>69</span></div>
     </div>
 
     <table class="cat-table" id="categories">
       <thead>
-        <tr><th>Kategoria w programie</th><th>Liczba efektów</th><th>Opis działania</th></tr>
+        <tr><th>Pakiet / Kategoria</th><th>Liczba wtyczek</th><th>Opis działania</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Glitch Warp</strong></td><td>200 FX</td><td>Wykrzywienia geometryczne, fale, wiry, rybie oczy, skręcanie i zniekształcenia siatki.</td></tr>
-        <tr><td><strong>Glitch Color</strong></td><td>200 FX</td><td>Inwersje, solaryzacje, posteryzacje, mapy gradientów, matryce RGB i krzywe gamma.</td></tr>
-        <tr><td><strong>Glitch Analog</strong></td><td>150 FX</td><td>Uszkodzenia kaset VHS, scanlines, skoki synchronizacji i aberracja chromatyczna.</td></tr>
-        <tr><td><strong>Glitch Pixel</strong></td><td>150 FX</td><td>Mozaika, bitcrush głębi kolorów, rozrywanie bloków i zniekształcenia matrycowe.</td></tr>
-        <tr><td><strong>Glitch Optics</strong></td><td>150 FX</td><td>Kalejdoskopy, pryzmaty optyczne, soczewki, tunele i odbicia lustrzane.</td></tr>
-        <tr><td><strong>Glitch Chaos</strong></td><td>150 FX</td><td>Mutacje łączące wykrzywienia, przesunięcia kanałów RGB i losowe ziarno.</td></tr>
-        <tr><td><strong>Glitch Audio (VST)</strong></td><td>300 FX</td><td>Bitcrushery, przestery, ring-modulatory, stutter, delaye taśmowe i filtry rezonansowe na ścieżkę audio.</td></tr>
+        <tr><td><strong>Glitch Warp</strong> (Video FX)</td><td>200 FX</td><td>Wykrzywienia geometryczne, fale, wiry, rybie oczy, skręcanie i zniekształcenia siatki.</td></tr>
+        <tr><td><strong>Glitch Color</strong> (Video FX)</td><td>200 FX</td><td>Inwersje, solaryzacje, posteryzacje, mapy gradientów, matryce RGB i krzywe gamma.</td></tr>
+        <tr><td><strong>Glitch Analog</strong> (Video FX)</td><td>150 FX</td><td>Uszkodzenia kaset VHS, scanlines, skoki synchronizacji i aberracja chromatyczna.</td></tr>
+        <tr><td><strong>Glitch Pixel</strong> (Video FX)</td><td>150 FX</td><td>Mozaika, bitcrush głębi kolorów, rozrywanie bloków i zniekształcenia matrycowe.</td></tr>
+        <tr><td><strong>Glitch Optics</strong> (Video FX)</td><td>150 FX</td><td>Kalejdoskopy, pryzmaty optyczne, soczewki, tunele i odbicia lustrzane.</td></tr>
+        <tr><td><strong>Glitch Chaos</strong> (Video FX)</td><td>150 FX</td><td>Mutacje łączące wykrzywienia, przesunięcia kanałów RGB i losowe ziarno.</td></tr>
+        <tr><td><strong>Glitch Audio</strong> (VST2)</td><td>300 FX</td><td>Bitcrushery, przestery, ring-modulatory, stutter, delaye taśmowe i filtry rezonansowe.</td></tr>
+        <tr><td><strong>Glitch Transitions</strong> (OFX)</td><td>300 FX</td><td>Przejścia między klipami wideo: rozbłyski, cięcia, rozszczepienie RGB, przewijanie VHS i wiry.</td></tr>
       </tbody>
     </table>
   </main>
@@ -233,18 +252,18 @@
         auth.onAuthStateChanged((user) => {
           const openBtn = document.getElementById("openAccountBtn");
           const userBox = document.getElementById("userBox");
-          const statusText = document.getElementById("accountStatusText");
+          const banner = document.getElementById("accountBanner");
 
           if (user) {
             openBtn.style.display = "none";
             userBox.style.display = "flex";
             document.getElementById("userAvatar").src = user.photoURL || "ikona.ico";
             document.getElementById("userName").textContent = user.displayName ? (user.displayName + " (" + user.email + ")") : user.email;
-            statusText.innerHTML = "Zalogowano jako <strong>" + user.email + "</strong>. Możesz pobrać pakiet <strong>Glitch Video FX</strong> poniżej:";
+            banner.innerHTML = "Zalogowano jako <strong>" + user.email + "</strong>. Wybierz pakiet do pobrania poniżej (przed instalacją zamknij program montażowy):";
           } else {
             openBtn.style.display = "inline-block";
             userBox.style.display = "none";
-            statusText.innerHTML = "Kompletny pakiet <strong>1000 wtyczek wideo OpenFX + 300 wtyczek dźwiękowych VST</strong> dla Vegas Pro 12–21+, DaVinci Resolve, FL Studio i Reaper. Przed uruchomieniem pliku <strong>setup.exe</strong> zamknij program montażowy.";
+            banner.innerHTML = "Przed uruchomieniem instalatorów <strong>setup.exe</strong> zamknij program montażowy (Windows 7 / 10 / 11 64-bit).";
           }
         });
       };
