@@ -25,15 +25,48 @@
       font-size: 14px; font-weight: bold; padding: 10px 20px; border: 1px solid #005bb5;
     }
     .btn-top-dl:hover { background-color: #005bb5; }
-    .btn-google {
-      background-color: #ffffff; color: #222222; border: 1px solid #888888;
-      padding: 8px 16px; font-size: 14px; font-weight: bold; cursor: pointer;
-      display: flex; align-items: center; gap: 8px;
+    .btn-account {
+      background-color: #222222; color: #ffffff; border: 1px solid #000000;
+      padding: 10px 18px; font-size: 14px; font-weight: bold; cursor: pointer;
     }
-    .btn-google:hover { background-color: #f0f0f0; }
+    .btn-account:hover { background-color: #3a3a3a; }
     .user-box { display: none; align-items: center; gap: 10px; color: #111111; font-size: 13px; font-weight: bold; }
     .user-box img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #444; }
     .btn-logout { background: #cc0000; color: #fff; border: none; padding: 6px 10px; font-size: 12px; font-weight: bold; cursor: pointer; }
+
+    /* OKIENKO LOGOWANIA I REJESTRACJI (MODAL) */
+    .modal-bg {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.75); align-items: center; justify-content: center; z-index: 999;
+    }
+    .modal-box {
+      background: #222222; border: 2px solid #555555; width: 380px; padding: 26px; color: #ffffff;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .modal-header h3 { color: #ffcc00; font-size: 20px; }
+    .modal-close { background: none; border: none; color: #ffffff; font-size: 22px; cursor: pointer; }
+    .modal-box input {
+      width: 100%; padding: 10px; margin-bottom: 12px; background: #111111;
+      border: 1px solid #555555; color: #ffffff; font-size: 14px;
+    }
+    .modal-btns { display: flex; gap: 10px; margin-bottom: 14px; }
+    .btn-email-login {
+      flex: 1; background: #ffcc00; color: #000000; border: 1px solid #b38f00;
+      padding: 10px; font-weight: bold; cursor: pointer; font-size: 14px;
+    }
+    .btn-email-reg {
+      flex: 1; background: #333333; color: #ffffff; border: 1px solid #666666;
+      padding: 10px; font-weight: bold; cursor: pointer; font-size: 14px;
+    }
+    .btn-email-reg:hover { background: #444444; }
+    .btn-google-full {
+      width: 100%; background: #ffffff; color: #111111; border: 1px solid #888888;
+      padding: 10px; font-weight: bold; cursor: pointer; font-size: 14px;
+    }
+    .btn-google-full:hover { background: #eeeeee; }
+    .modal-divider { text-align: center; color: #888888; font-size: 12px; margin: 12px 0; }
+
+    /* RESZTA STRONY */
     .hero-banner {
       width: 100%; min-height: 420px;
       background:
@@ -78,18 +111,35 @@
     </div>
     <div class="nav-right">
       <a href="#download-section" class="btn-top-dl">Download</a>
-
-      <button id="loginBtn" class="btn-google" onclick="loginWithGoogle()">
-        <span style="color:#4285F4;font-weight:900;">G</span> Zaloguj / Załóż konto (Gmail)
-      </button>
+      <button id="openAccountBtn" class="btn-account" onclick="openModal()">Konto / Zaloguj</button>
 
       <div id="userBox" class="user-box">
         <img id="userAvatar" src="" alt="Avatar" />
         <span id="userName"></span>
-        <button class="btn-logout" onclick="logoutGoogle()">Wyloguj</button>
+        <button class="btn-logout" onclick="logoutUser()">Wyloguj</button>
       </div>
     </div>
   </header>
+
+  <!-- OKIENKO REJESTRACJI I LOGOWANIA -->
+  <div id="authModal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Konto GLITCH FX</h3>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <input type="email" id="emailInput" placeholder="Adres e-mail (np. jan@gmail.com)" />
+      <input type="password" id="passInput" placeholder="Hasło (min. 6 znaków)" />
+      <div class="modal-btns">
+        <button class="btn-email-login" onclick="loginEmail()">Zaloguj się</button>
+        <button class="btn-email-reg" onclick="registerEmail()">Załóż konto</button>
+      </div>
+      <div class="modal-divider">— LUB —</div>
+      <button class="btn-google-full" onclick="loginWithGoogle()">
+        <span style="color:#4285F4;font-weight:900;">G</span> Kontynuuj z kontem Google (Gmail)
+      </button>
+    </div>
+  </div>
 
   <section class="hero-banner">
     <h1>1000 OpenFX Effects</h1>
@@ -128,6 +178,9 @@
   </main>
 
   <script>
+    function openModal() { document.getElementById("authModal").style.display = "flex"; }
+    function closeModal() { document.getElementById("authModal").style.display = "none"; }
+
     const baseUrl = "https://www.gstatic." + "com/firebasejs/10.12.2/";
     const s1 = document.createElement("script");
     s1.src = baseUrl + "firebase-app-compat.js";
@@ -149,28 +202,54 @@
         const provider = new firebase.auth.GoogleAuthProvider();
 
         window.loginWithGoogle = function() {
-          auth.signInWithPopup(provider).catch((err) => {
+          auth.signInWithPopup(provider).then(() => closeModal()).catch((err) => {
             alert("Błąd logowania Google: " + err.message);
           });
         };
 
-        window.logoutGoogle = function() {
-          auth.signOut();
+        window.registerEmail = function() {
+          const email = document.getElementById("emailInput").value.trim();
+          const pass = document.getElementById("passInput").value;
+          if (!email || pass.length < 6) {
+            alert("Podaj poprawny adres e-mail oraz hasło (minimum 6 znaków).");
+            return;
+          }
+          auth.createUserWithEmailAndPassword(email, pass).then(() => {
+            closeModal();
+          }).catch((err) => {
+            alert("Błąd rejestracji: " + err.message);
+          });
         };
 
+        window.loginEmail = function() {
+          const email = document.getElementById("emailInput").value.trim();
+          const pass = document.getElementById("passInput").value;
+          if (!email || !pass) {
+            alert("Wpisz adres e-mail oraz hasło.");
+            return;
+          }
+          auth.signInWithEmailAndPassword(email, pass).then(() => {
+            closeModal();
+          }).catch((err) => {
+            alert("Błąd logowania: " + err.message);
+          });
+        };
+
+        window.logoutUser = function() { auth.signOut(); };
+
         auth.onAuthStateChanged((user) => {
-          const loginBtn = document.getElementById("loginBtn");
+          const openBtn = document.getElementById("openAccountBtn");
           const userBox = document.getElementById("userBox");
           const statusText = document.getElementById("accountStatusText");
 
           if (user) {
-            loginBtn.style.display = "none";
+            openBtn.style.display = "none";
             userBox.style.display = "flex";
             document.getElementById("userAvatar").src = user.photoURL || "ikona.ico";
-            document.getElementById("userName").textContent = user.displayName + " (" + user.email + ")";
+            document.getElementById("userName").textContent = user.displayName ? (user.displayName + " (" + user.email + ")") : user.email;
             statusText.innerHTML = "Zalogowano jako <strong>" + user.email + "</strong>. Możesz pobrać pakiet 1000 wtyczek poniżej:";
           } else {
-            loginBtn.style.display = "flex";
+            openBtn.style.display = "inline-block";
             userBox.style.display = "none";
             statusText.innerHTML = "Kompletny pakiet 1000 wtyczek wideo dla Vegas Pro 12–21+ oraz DaVinci Resolve. Przed uruchomieniem pliku <strong>setup.exe</strong> zamknij program montażowy.";
           }
